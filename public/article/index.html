@@ -101,7 +101,7 @@
     
     <!-- End of headEnd -->
 	
-</head>
+<style id="f2c-side-nav-style">#f2c-side-nav{display:none}@media(min-width:1100px){#f2c-side-nav{position:fixed;left:20px;top:50%;transform:translateY(-50%);z-index:50;display:flex;flex-direction:column;gap:4px;padding:10px 12px;border-radius:14px;background:rgba(252,250,248,0.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(28,25,22,0.08);box-shadow:0 8px 24px rgba(28,25,22,0.06)}#f2c-side-nav a{display:flex;align-items:center;gap:9px;padding:5px 8px;border-radius:8px;font-family:"Instrument Sans",sans-serif;font-size:12px;font-weight:500;letter-spacing:-0.01em;text-decoration:none;color:#7b6d67;transition:color .18s ease,background .18s ease}#f2c-side-nav a:hover{color:#1c1916;background:rgba(28,25,22,0.05)}#f2c-side-nav a .dot{width:6px;height:6px;border-radius:99px;background:rgba(28,25,22,0.22);flex-shrink:0;transition:background .18s ease,transform .18s ease}#f2c-side-nav a.is-active{color:#1c1916;font-weight:600;background:rgba(28,25,22,0.05)}#f2c-side-nav a.is-active .dot{background:#C46246;transform:scale(1.25)}}</style></head>
 <body>
 	<!-- Start of bodyStart -->
     
@@ -240,5 +240,5 @@
 	<!-- Start of bodyEnd -->
     
     <!-- End of bodyEnd -->
-</body>
+<script id="f2c-side-nav-script">(function(){function init(){if(document.getElementById("f2c-side-nav"))return;var nav=document.createElement("nav");nav.id="f2c-side-nav";nav.setAttribute("aria-label","Quick page navigation");var path=window.location.pathname.replace(/\/+$/,"")||"/";var items=[{label:"Home",href:"/",match:function(p){return p==="/"||p==="/index.html";}},{label:"About",href:"/about",match:function(p){return p.indexOf("/about")===0;}},{label:"Projects",href:"/projects",match:function(p){return p.indexOf("/projects")===0;}},{label:"Article",href:"/article",match:function(p){return p.indexOf("/article")===0;}},{label:"Contact",href:"/contact",match:function(p){return p.indexOf("/contact")===0;}}];items.forEach(function(it){var a=document.createElement("a");a.href=it.href;if(it.match(path))a.className="is-active";a.innerHTML="<span class=\"dot\"></span><span>"+it.label+"</span>";nav.appendChild(a);});document.body.appendChild(nav);}if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",init);}else{init();}})();</script></body>
 </html>

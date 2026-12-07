@@ -6,56 +6,19 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url))
 /** @type {import("next").NextConfig} */
 const nextConfig = {
   outputFileTracingRoot: path.resolve(__dirname),
-  // The pages are files, not routes. beforeFiles runs ahead of Next's own
-  // routing, so a request for /about is answered by the copy of /about
-  // rather than by the placeholder page.
+  // Single-page portfolio: route all paths to public/index.html
   async rewrites() {
     return {
       beforeFiles: [
-        {
-          "source": "/",
-          "destination": "/index.html"
-        },
-        {
-          "source": "/about",
-          "destination": "/about/index.html"
-        },
-        {
-          "source": "/about/",
-          "destination": "/about/index.html"
-        },
-        {
-          "source": "/projects",
-          "destination": "/projects/index.html"
-        },
-        {
-          "source": "/projects/",
-          "destination": "/projects/index.html"
-        },
-        {
-          "source": "/article",
-          "destination": "/article/index.html"
-        },
-        {
-          "source": "/article/",
-          "destination": "/article/index.html"
-        },
-        {
-          "source": "/contact",
-          "destination": "/contact/index.html"
-        },
-        {
-          "source": "/contact/",
-          "destination": "/contact/index.html"
-        },
-        {
-          "source": "/projects/:path*",
-          "destination": "/projects/index.html"
-        },
-        {
-          "source": "/article/:path*",
-          "destination": "/article/index.html"
-        }
+        { source: "/", destination: "/index.html" },
+        { source: "/about", destination: "/index.html" },
+        { source: "/about/", destination: "/index.html" },
+        { source: "/projects", destination: "/index.html" },
+        { source: "/projects/:path*", destination: "/index.html" },
+        { source: "/article", destination: "/index.html" },
+        { source: "/article/:path*", destination: "/index.html" },
+        { source: "/contact", destination: "/index.html" },
+        { source: "/contact/", destination: "/index.html" },
       ],
     }
   },
